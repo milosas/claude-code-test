@@ -71,20 +71,18 @@ function App() {
             disabled={status === 'uploading'}
           />
 
-          <UploadProgress status={status} error={error} />
+          <div className="prompt-section">
+            <textarea
+              className="prompt-input"
+              placeholder="Įveskite prompt (pvz., 'Make it look vintage')"
+              value={prompt}
+              onChange={(e) => setPrompt(e.target.value)}
+              disabled={status === 'uploading'}
+              rows={3}
+            />
+          </div>
 
-          {selectedImage && (
-            <div className="prompt-section">
-              <textarea
-                className="prompt-input"
-                placeholder="Įveskite prompt (pvz., 'Make it look vintage')"
-                value={prompt}
-                onChange={(e) => setPrompt(e.target.value)}
-                disabled={status === 'uploading'}
-                rows={3}
-              />
-            </div>
-          )}
+          <UploadProgress status={status} error={error} />
 
           {selectedImage && prompt && status !== 'uploading' && (
             <button
