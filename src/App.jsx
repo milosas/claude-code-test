@@ -9,6 +9,7 @@ const N8N_WEBHOOK_URL = import.meta.env.VITE_N8N_WEBHOOK_URL;
 
 function App() {
   const [selectedImage, setSelectedImage] = useState(null);
+  const [prompt, setPrompt] = useState('');
   const [status, setStatus] = useState('idle'); // idle, uploading, success, error
   const [error, setError] = useState(null);
   const [result, setResult] = useState(null);
@@ -37,6 +38,7 @@ function App() {
           image: selectedImage.base64,
           filename: selectedImage.file.name,
           mimeType: selectedImage.file.type,
+          prompt: prompt,
         }),
       });
 
@@ -71,7 +73,20 @@ function App() {
 
           <UploadProgress status={status} error={error} />
 
-          {selectedImage && status !== 'uploading' && (
+          {selectedImage && (
+            <div className="prompt-section">
+              <textarea
+                className="prompt-input"
+                placeholder="Įveskite prompt (pvz., 'Make it look vintage')"
+                value={prompt}
+                onChange={(e) => setPrompt(e.target.value)}
+                disabled={status === 'uploading'}
+                rows={3}
+              />
+            </div>
+          )}
+
+          {selectedImage && prompt && status !== 'uploading' && (
             <button
               className="submit-button"
               onClick={handleSubmit}
