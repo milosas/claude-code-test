@@ -4,8 +4,8 @@ import UploadProgress from './components/UploadProgress';
 import ResultDisplay from './components/ResultDisplay';
 import './App.css';
 
-// n8n webhook URL - pakeiskite į savo
-const N8N_WEBHOOK_URL = 'https://n8n.srv1018225.hstgr.cloud/webhook/edit-image';
+// n8n webhook URL from environment variable
+const N8N_WEBHOOK_URL = import.meta.env.VITE_N8N_WEBHOOK_URL;
 
 function App() {
   const [selectedImage, setSelectedImage] = useState(null);
